@@ -1,23 +1,18 @@
-# Absolute Cinema
+# Goodreads Listopia Web Scraping
 
-Do highly rated movies attract more audience votes? In this team project for SDS 311 Data Wrangling, we built a dataset from the Kinogo film catalog and explored the relationship between ratings and engagement in Power BI.
+This Algorithms and Programming coursework project turns Goodreads' [Best Books Ever list](https://www.goodreads.com/list/show/1.Best_Books_Ever) into a structured dataset. The notebook combines information from the list pages with details from individual book pages.
 
-## Data and approach
+## Data and workflow
 
-Each row is a Kinogo film listing. We started with **11,982 scraped listings** and retained **9,668 listings and 13 variables** after cleaning. The data include genre, runtime, vote counts, and ratings from Kinogo, IMDb, and Kinopoisk.
+The saved notebook output shows **10,000 scraped rows and 9 columns** before cleaning. Each row represents a book listing. Fields include the title, author, average rating, rating count, review count, publication year, page count, Goodreads URL, and a generated ID.
 
-We standardized runtimes and ratings, removed duplicate titles, and filtered out records missing essential fields. We used a log transformation to handle the skew in vote counts. The dashboard includes filters for genre and release year.
+- Collect titles, authors, and rating information with Python, Requests, and Beautiful Soup.
+- Visit individual book pages to collect publication year, review count, and page count where available.
+- Inspect missing values and duplicates, convert numeric fields, and validate values in pandas.
+- Export the collected records to a CSV.
 
-## What we found
-
-Higher-rated films tended to receive more votes, with substantial variation among films at similar ratings. Vote counts reflect engagement on Kinogo and can also depend on how visible films are on that platform.
-
-## My contribution
-
-I scraped the Kinogo catalog using Python and Beautiful Soup and cleaned the raw movie records for the team's analysis.
+The data come from one Goodreads list and reflect what was visible at collection time. Missing detail fields and changes to page structure can affect the output.
 
 ## Explore the project
 
-- [Python notebook](AbsoluteCinema_code.ipynb) and [cleaned dataset](AbsoluteCinema_dataset.xls)
-- [Power BI dashboard](AbsoluteCinema_dashboard.pbix) — download and open in Power BI Desktop.
-- [Project report](AbsoluteCinema_report.pdf) and [presentation](AbsoluteCinema_presentation.pdf)
+Open the [Jupyter notebook](final%20%281%29.ipynb) to see the workflow and saved outputs. The notebook uses Google Colab for file downloads. To rerun the data inspection and cleaning sections from an existing export, place `goodreads_dataset_10000_FINAL.csv` in the working directory. The notebook reads it with a semicolon separator and decimal commas.
